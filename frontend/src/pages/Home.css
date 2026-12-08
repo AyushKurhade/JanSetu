@@ -11,60 +11,88 @@
   margin: 0 auto;
 }
 
-/* Hero section */
+/* Full-width photographic hero */
 
 .home-hero {
-  background: #f5f7fa;
-  padding: 76px 0 68px;
+  position: relative;
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(8, 35, 72, 0.96) 0%,
+      rgba(8, 35, 72, 0.86) 35%,
+      rgba(8, 35, 72, 0.52) 65%,
+      rgba(239, 128, 10, 0.16) 100%
+    ),
+    url('/images/community-street.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.home-hero-grid {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  align-items: center;
-  gap: 64px;
+.home-hero .home-container {
+  position: relative;
+  padding-top: 65px;
+  padding-bottom: 75px;
 }
+
+/* Hero content */
 
 .home-hero-content {
-  max-width: 540px;
+  max-width: 620px;
 }
 
 .home-eyebrow {
-  color: #1769aa;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 23px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #e1edf9;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 35px;
+  height: 2px;
+  background: #38a9e8;
 }
 
 .home-hero-content h1 {
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(42px, 4.5vw, 62px);
-  line-height: 1.13;
-  letter-spacing: -2.5px;
+  font-size: clamp(44px, 5.2vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
   font-weight: 800;
-  color: #142b49;
-  margin: 0 0 24px;
+  color: #ffffff;
+  margin: 0 0 25px;
 }
 
 .home-hero-content h1 span {
-  color: #1769aa;
+  color: #35a9ed;
 }
 
 .home-description {
-  max-width: 475px;
-  color: #596a7d;
+  max-width: 550px;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 15px;
   line-height: 1.85;
-  margin-bottom: 29px;
+  margin-bottom: 30px;
 }
 
-/* Actions */
+/* Hero buttons */
 
 .home-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .home-primary-btn,
@@ -73,10 +101,10 @@
   justify-content: center;
   align-items: center;
   gap: 13px;
-  min-height: 48px;
-  padding: 0 19px;
-  border-radius: 4px;
-  font-size: 13px;
+  min-height: 50px;
+  padding: 0 23px;
+  border-radius: 5px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.18s ease,
@@ -84,58 +112,45 @@
 }
 
 .home-primary-btn {
-  background: #1769aa;
-  border: 1px solid #1769aa;
+  background: #0878ce;
+  border: 1px solid #0878ce;
   color: #ffffff;
 }
 
 .home-primary-btn:hover {
-  background: #10558e;
-  border-color: #10558e;
+  background: #0565ad;
+  border-color: #0565ad;
   color: #ffffff;
 }
 
 .home-secondary-btn {
-  background: transparent;
-  border: 1px solid #b9c5d1;
-  color: #142b49;
+  background: rgba(8, 35, 72, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #ffffff;
 }
 
 .home-secondary-btn:hover {
-  background: #e9eef4;
-  color: #142b49;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
 }
 
 .home-supporting-text {
-  margin-top: 22px;
+  margin-top: 24px;
   margin-bottom: 0;
-  color: #778495;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
 }
 
-/* Hero photograph */
+/* Hero bottom caption */
 
-.home-hero-visual {
-  min-width: 0;
-}
-
-.home-main-image {
-  display: block;
-  width: 100%;
-  height: 445px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 2px;
-}
-
-.home-image-caption {
+.home-hero-caption {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 13px;
-  color: #657386;
+  gap: 15px;
+  margin-top: 48px;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 10px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 }
 
 /* Civic process */
@@ -221,17 +236,12 @@
 /* Responsive layout */
 
 @media (max-width: 991px) {
-  .home-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 38px;
+  .home-hero {
+    min-height: 620px;
   }
 
   .home-hero-content {
-    max-width: 650px;
-  }
-
-  .home-main-image {
-    height: 390px;
+    max-width: 600px;
   }
 
   .process-heading {
@@ -247,12 +257,18 @@
   }
 
   .home-hero {
-    padding: 48px 0;
+    min-height: auto;
+    background-position: 58% center;
+  }
+
+  .home-hero .home-container {
+    padding-top: 65px;
+    padding-bottom: 35px;
   }
 
   .home-hero-content h1 {
-    font-size: 40px;
-    letter-spacing: -1.6px;
+    font-size: 42px;
+    letter-spacing: -1.8px;
   }
 
   .home-description {
@@ -269,11 +285,8 @@
     width: 100%;
   }
 
-  .home-main-image {
-    height: 270px;
-  }
-
-  .home-image-caption {
+  .home-hero-caption {
+    margin-top: 45px;
     flex-direction: column;
     font-size: 9px;
   }
