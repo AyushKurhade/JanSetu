@@ -1,0 +1,392 @@
+
+/* ==============================
+   JANSETU HOMEPAGE
+============================== */
+
+.home-page {
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+  position: relative;
+  min-height: 680px;
+  background:
+    radial-gradient(circle at 80% 40%, rgba(38, 112, 190, 0.35), transparent 32%),
+    linear-gradient(120deg, #071b35 0%, #0d3157 55%, #124878 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 75px 8% 65px;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* LEFT CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  color: #a9d8ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 28px;
+}
+
+.hero-content h1 {
+  font-size: clamp(42px, 5.2vw, 70px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+.hero-content h1 span {
+  color: #66b9ff;
+}
+
+.hero-description {
+  max-width: 550px;
+  color: #c4d5e7;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* ACTION BUTTONS */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero-btn-primary,
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px 23px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hero-btn-primary {
+  background: #1677e8;
+  color: #ffffff;
+  border: 1px solid #1677e8;
+}
+
+.hero-btn-primary:hover {
+  background: #0863cb;
+  border-color: #0863cb;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  color: #a9bfd5;
+  font-size: 12px;
+}
+
+.status-dot {
+  height: 8px;
+  width: 8px;
+  background: #48d6a0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(72, 214, 160, 0.6);
+}
+
+/* RIGHT VISUAL */
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: rgba(36, 133, 218, 0.22);
+  filter: blur(75px);
+  border-radius: 50%;
+}
+
+.civic-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #142b45;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.civic-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  color: #1677e8;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.civic-card-header h3 {
+  font-size: 21px;
+  font-weight: 750;
+  margin-top: 8px;
+  color: #142b45;
+}
+
+.card-icon {
+  font-size: 26px;
+  color: #1677e8;
+}
+
+/* DECORATIVE CITY ILLUSTRATION */
+
+.civic-illustration {
+  height: 180px;
+  background: linear-gradient(145deg, #dceeff, #a7d3f5);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.city-sun {
+  position: absolute;
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  background: #ffd27d;
+  top: 25px;
+  right: 55px;
+}
+
+.city-building {
+  position: absolute;
+  bottom: 30px;
+  background: #367dbb;
+  border-radius: 5px 5px 0 0;
+}
+
+.building-one {
+  height: 90px;
+  width: 65px;
+  left: 45px;
+}
+
+.building-two {
+  height: 120px;
+  width: 75px;
+  left: 125px;
+  background: #22639e;
+}
+
+.building-three {
+  height: 75px;
+  width: 65px;
+  left: 215px;
+}
+
+.city-road {
+  position: absolute;
+  bottom: 0;
+  height: 30px;
+  width: 100%;
+  background: #315a78;
+}
+
+.civic-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 2px;
+  border-bottom: 1px solid #e9eef4;
+}
+
+.civic-card-footer:last-child {
+  border-bottom: none;
+}
+
+.civic-card-footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-label {
+  font-size: 9px;
+  color: #1677e8;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.civic-card-footer strong {
+  font-size: 13px;
+  color: #263d54;
+}
+
+.footer-arrow {
+  font-size: 12px;
+  color: #8ba5bd;
+  font-weight: 700;
+}
+
+/* FLOATING LABEL */
+
+.floating-label {
+  position: absolute;
+  right: -12px;
+  bottom: 35px;
+  padding: 13px 18px;
+  background: #ffffff;
+  color: #163a5e;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.floating-label span {
+  color: #1677e8;
+  margin-right: 5px;
+}
+
+/* BOTTOM LABEL */
+
+.hero-bottom-label {
+  position: absolute;
+  bottom: 22px;
+  left: 8%;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #86a6c5;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .hero-section {
+    padding: 65px 6%;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-note {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    padding: 10px;
+  }
+
+  .hero-bottom-label {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 55px 5%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+  }
+
+  .civic-card {
+    padding: 18px;
+  }
+
+  .civic-illustration {
+    height: 150px;
+  }
+
+  .floating-label {
+    right: 0;
+    bottom: 10px;
+  }
+}
