@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom';
+import NearbyServices from '../components/NearbyServices';
 import './Home.css';
 
 function Home() {
@@ -14,7 +15,7 @@ function Home() {
 
             <p className="home-eyebrow">
               <span className="eyebrow-line"></span>
-              A platform for stronger communities
+              Connecting Citizens to Solutions
             </p>
 
             <h1>
@@ -45,19 +46,33 @@ function Home() {
 
             </div>
 
-            <p className="home-supporting-text">
-              Better neighbourhoods begin with people who care.
+          </div>
+
+          <div className="home-hero-details">
+
+            <p className="home-hero-details-description">
+              Every citizen has a role in shaping better public spaces.
+              Raise your concerns, follow community developments and
+              stay connected with the progress happening around you.
+            </p>
+
+            <p className="home-issue-categories">
+              ROADS &amp; INFRASTRUCTURE
+              <span>·</span>
+              WATER SUPPLY
+              <span>·</span>
+              WASTE MANAGEMENT
+              <span>·</span>
+              STREETLIGHTS
             </p>
 
           </div>
 
-          <div className="home-hero-caption">
-            <span>LOCAL ACTION. SHARED PROGRESS.</span>
-            <span>01 — COMMUNITY</span>
-          </div>
-
         </div>
       </section>
+
+      {/* Nearby services and public facilities */}
+      <NearbyServices />
 
       {/* Civic process */}
       <section className="home-process">
@@ -121,4 +136,3 @@ function Home() {
 }
 
 export default Home;
-  
