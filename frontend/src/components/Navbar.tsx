@@ -18,17 +18,20 @@ function Navbar() {
   return (
     <BootstrapNavbar expand="lg" className="js-navbar" sticky="top">
       <Container fluid="xl">
-        <BootstrapNavbar.Brand as={Link} to="/" className="js-brand">
-          <span className="js-brand-mark">
-            <span className="js-brand-symbol">J</span>
-          </span>
-
-          <span className="js-brand-copy">
-            <strong>JanSetu</strong>
-            <small>Connecting citizens to solutions</small>
-          </span>
-        </BootstrapNavbar.Brand>
-
+      
+<BootstrapNavbar.Brand
+  as={Link}
+  to="/"
+  className="js-brand"
+  aria-label="JanSetu Home"
+>
+  <img
+    src="/images/jansetu-logo.png"
+    alt="JanSetu Civic-Tech Platform"
+    className="js-brand-logo"
+  />
+</BootstrapNavbar.Brand>
+    
         <BootstrapNavbar.Toggle
           aria-controls="jansetu-navigation"
           aria-label="Toggle navigation"
