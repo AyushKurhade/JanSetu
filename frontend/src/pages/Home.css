@@ -61,7 +61,7 @@
   display: inline-block;
   width: 35px;
   height: 2px;
-  background: #38a9e8;
+  background: #E9A23B;
 }
 
 .home-hero-content h1 {
@@ -210,7 +210,7 @@
 
 .process-number {
   display: block;
-  color: #1769aa;
+  color: #E9A23B;
   font-family: 'Manrope', sans-serif;
   font-size: 13px;
   font-weight: 700;
@@ -312,4 +312,34 @@
   .process-number {
     margin-bottom: 12px;
   }
+}
+
+.home-hero-details {
+  max-width: 620px;
+  margin-top: 22px;
+}
+
+.home-hero-details-description {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 570px;
+  margin-bottom: 16px;
+}
+
+.home-issue-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #e9b65f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.45px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.home-issue-categories span {
+  color: #ffffff;
 }
