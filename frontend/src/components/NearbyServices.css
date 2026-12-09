@@ -1,0 +1,261 @@
+
+/* Nearby Services */
+
+.nearby-services {
+  width: 100%;
+  color: #142b49;
+}
+
+.nearby-container {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* Section headings */
+
+.nearby-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.nearby-eyebrow {
+  color: #1769aa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 9px;
+}
+
+.nearby-heading h2 {
+  color: #142b49;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 9px;
+}
+
+.nearby-heading > p:last-child {
+  color: #657386;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* Essential services */
+
+.nearby-essential {
+  background: #f8f2ed;
+  padding: 48px 0 44px;
+}
+
+.essential-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.essential-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px 5px;
+  color: #142b49;
+  text-align: center;
+  transition: color 0.18s ease;
+}
+
+.essential-item svg {
+  color: #142b49;
+}
+
+.essential-item span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Public facilities */
+
+.nearby-facilities {
+  background: #ffffff;
+  padding: 65px 0 75px;
+}
+
+/* Location panel */
+
+.nearby-location-panel {
+  background: #f5f7fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 5px;
+  padding: 22px 25px;
+  margin-bottom: 35px;
+}
+
+.location-panel-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+  color: #1769aa;
+}
+
+.location-panel-copy h3 {
+  color: #142b49;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.location-panel-copy p {
+  color: #657386;
+  font-size: 12px;
+  margin: 0;
+}
+
+.location-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.location-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 11px;
+  min-height: 46px;
+  background: #ffffff;
+  border: 1px solid #cbd5df;
+  border-radius: 4px;
+  padding: 0 13px;
+  color: #657386;
+}
+
+.location-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #142b49;
+  font-size: 13px;
+}
+
+.location-input-wrapper input::placeholder {
+  color: #8995a3;
+}
+
+.location-detect-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 19px;
+  min-height: 46px;
+  background: #1769aa;
+  border: 1px solid #1769aa;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Facility grid */
+
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e0e6ed;
+  border-left: 1px solid #e0e6ed;
+}
+
+.facility-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  min-height: 155px;
+  padding: 20px 10px;
+  border-right: 1px solid #e0e6ed;
+  border-bottom: 1px solid #e0e6ed;
+  color: #1769aa;
+  text-align: center;
+  transition: background-color 0.18s ease;
+}
+
+.facility-item:hover {
+  background: #f5f7fa;
+}
+
+.facility-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1769aa;
+}
+
+.facility-item span {
+  color: #142b49;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .essential-grid {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 12px;
+  }
+
+  .facility-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .nearby-container {
+    width: calc(100% - 36px);
+  }
+
+  .nearby-essential {
+    padding: 40px 0;
+  }
+
+  .essential-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .essential-item {
+    padding: 15px 5px;
+  }
+
+  .nearby-facilities {
+    padding: 45px 0;
+  }
+
+  .nearby-location-panel {
+    padding: 17px;
+  }
+
+  .location-controls {
+    flex-direction: column;
+  }
+
+  .location-detect-button {
+    width: 100%;
+  }
+
+  .facility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .facility-item {
+    min-height: 130px;
+  }
+}
