@@ -6,7 +6,7 @@
   z-index: 1030;
 }
 
- .js-brand {
+.js-brand {
   display: flex;
   align-items: center;
   margin-right: 30px;
@@ -16,7 +16,7 @@
 .js-brand-logo {
   display: block;
   width: 235px;
-  height:65px;
+  height: 65px;
   object-fit: contain;
   object-position: left center;
 }
@@ -55,12 +55,21 @@
   color: #ffffff !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  transition: background 0.18s ease;
+  transition: background 0.18s ease, border-color 0.18s ease;
 }
+
+/* Hover remains blue */
 
 .js-report-button:hover {
   background: #10558e !important;
   border-color: #10558e !important;
+}
+
+/* Saffron only while clicking */
+
+.js-report-button:active {
+  background: #E9902E !important;
+  border-color: #E9902E !important;
 }
 
 .js-navbar .navbar-toggler {
@@ -69,12 +78,13 @@
   box-shadow: none;
 }
 
+/* Mobile navigation */
+
 @media (max-width: 576px) {
   .js-brand-logo {
     width: 185px;
     height: 55px;
   }
-}
 
   .js-nav-links {
     padding-top: 20px;
@@ -93,4 +103,4 @@
   .js-report-button {
     width: 100%;
   }
-
+}
