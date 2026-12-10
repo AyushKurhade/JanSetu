@@ -1,0 +1,54 @@
+
+/* Signup page specific styling */
+
+/* Reuse the existing Login page design */
+@import './Login.css';
+
+/* Signup form needs more vertical space */
+.login-page:has(.login-form) {
+  min-height: calc(100vh - 76px);
+}
+
+.login-form-section:has(#confirmPassword) {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.login-form-container:has(#confirmPassword) {
+  max-width: 440px;
+}
+
+.login-heading:has(+ .login-form #confirmPassword) {
+  margin-bottom: 26px;
+}
+
+.login-form:has(#confirmPassword) {
+  gap: 16px;
+}
+
+.login-form:has(#confirmPassword) .login-field {
+  gap: 7px;
+}
+
+.login-form:has(#confirmPassword) .login-field input {
+  height: 45px;
+}
+
+.login-form:has(#confirmPassword) .login-submit-btn {
+  margin-top: 4px;
+}
+
+.login-form-container:has(#confirmPassword) .login-security-note {
+  margin-top: 28px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .login-form-section:has(#confirmPassword) {
+    padding: 35px 24px;
+  }
+
+  .login-form:has(#confirmPassword) {
+    gap: 17px;
+  }
+}
