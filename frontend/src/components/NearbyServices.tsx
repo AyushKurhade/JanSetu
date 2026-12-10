@@ -45,8 +45,7 @@ const publicFacilities = [
 
 function NearbyServices() {
   return (
-    <section className="nearby-services">
-
+<section className="nearby-services" id="nearby-services">
       {/* Essential Services */}
       <div className="nearby-essential">
         <div className="nearby-container">
