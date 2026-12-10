@@ -4,7 +4,6 @@ import {
   Container,
   Navbar as BootstrapNavbar,
   Nav,
-  Button,
   Offcanvas,
 } from 'react-bootstrap';
 import { Link, NavLink } from 'react-router-dom';
@@ -18,20 +17,20 @@ function Navbar() {
   return (
     <BootstrapNavbar expand="lg" className="js-navbar" sticky="top">
       <Container fluid="xl">
-      
-<BootstrapNavbar.Brand
-  as={Link}
-  to="/"
-  className="js-brand"
-  aria-label="JanSetu Home"
->
-  <img
-    src="/images/jansetu-logo.png"
-    alt="JanSetu Civic-Tech Platform"
-    className="js-brand-logo"
-  />
-</BootstrapNavbar.Brand>
-    
+
+        <BootstrapNavbar.Brand
+          as={Link}
+          to="/"
+          className="js-brand"
+          aria-label="JanSetu Home"
+        >
+          <img
+            src="/images/jansetu-logo.png"
+            alt="JanSetu Civic-Tech Platform"
+            className="js-brand-logo"
+          />
+        </BootstrapNavbar.Brand>
+
         <BootstrapNavbar.Toggle
           aria-controls="jansetu-navigation"
           aria-label="Toggle navigation"
@@ -49,13 +48,19 @@ function Navbar() {
           </Offcanvas.Header>
 
           <Offcanvas.Body>
+
             <Nav className="js-nav-links mx-auto">
+
               <Nav.Link as={NavLink} to="/" end onClick={closeMenu}>
                 Home
               </Nav.Link>
 
-              <Nav.Link as={NavLink} to="/report" onClick={closeMenu}>
-                Report an Issue
+              <Nav.Link
+                as="a"
+                href="/#nearby-services"
+                onClick={closeMenu}
+              >
+                Services
               </Nav.Link>
 
               <Nav.Link as={NavLink} to="/track" onClick={closeMenu}>
@@ -69,25 +74,26 @@ function Navbar() {
               <Nav.Link as={NavLink} to="/about" onClick={closeMenu}>
                 About
               </Nav.Link>
+
             </Nav>
 
             <div className="js-nav-actions">
-              <Button
-                as={Link}
-                to="/report"
+              <Link
+                to ="/login"
                 className="js-report-button"
                 onClick={closeMenu}
               >
-                Report an Issue
+                Login
                 <span aria-hidden="true"> →</span>
-              </Button>
+              </Link>
             </div>
+
           </Offcanvas.Body>
         </BootstrapNavbar.Offcanvas>
+
       </Container>
     </BootstrapNavbar>
   );
 }
 
 export default Navbar;
-  
