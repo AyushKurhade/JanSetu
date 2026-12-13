@@ -51,8 +51,12 @@ function NearbyServices() {
   const [locationQuery, setLocationQuery] = useState('');
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState('');
+  const [selectedService, setSelectedService] = useState('');
 
-  // Detect current GPS location
+  const handleSelectService = (serviceName: string) => {
+    setSelectedService(serviceName);
+  };
+
   const handleDetectLocation = () => {
     setLocationError('');
     setLocationName('');
@@ -99,14 +103,18 @@ function NearbyServices() {
           setLocationName(readableLocation || data.display_name || 'Location detected');
         } catch {
           setLocationName('GPS location detected');
-          setLocationError('Address details could not be fetched. Your coordinates are still available.');
+          setLocationError(
+            'Address details could not be fetched. Your coordinates are still available.'
+          );
         } finally {
           setLocationLoading(false);
         }
       },
       (error) => {
         if (error.code === error.PERMISSION_DENIED) {
-          setLocationError('Location permission denied. Please allow location access in your browser.');
+          setLocationError(
+            'Location permission denied. Please allow location access in your browser.'
+          );
         } else if (error.code === error.POSITION_UNAVAILABLE) {
           setLocationError('Your current location is unavailable. Please try again.');
         } else if (error.code === error.TIMEOUT) {
@@ -125,8 +133,9 @@ function NearbyServices() {
     );
   };
 
-  // Search manually entered city, area or PIN code
-  const handleManualLocationSearch = async (event: FormEvent<HTMLFormElement>) => {
+  const handleManualLocationSearch = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
 
     const searchQuery = locationQuery.trim();
@@ -152,7 +161,9 @@ function NearbyServices() {
       const data = await response.json();
 
       if (!data.length) {
-        setLocationError('No matching location found. Please check your spelling and try again.');
+        setLocationError(
+          'No matching location found. Please check your spelling and try again.'
+        );
         setLocation('');
         return;
       }
@@ -163,7 +174,9 @@ function NearbyServices() {
       setLocationName(result.display_name || searchQuery);
       setLocationQuery('');
     } catch {
-      setLocationError('Unable to search this location. Please check your internet connection and try again.');
+      setLocationError(
+        'Unable to search this location. Please check your internet connection and try again.'
+      );
     } finally {
       setLocationLoading(false);
     }
@@ -186,9 +199,23 @@ function NearbyServices() {
           <div className="essential-grid">
             {essentialServices.map((service) => {
               const Icon = service.icon;
+              const isSelected = selectedService === service.name;
 
               return (
-                <div className="essential-item" key={service.name}>
+                <div
+                  className={`essential-item ${isSelected ? 'is-selected' : ''}`}
+                  key={service.name}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectService(service.name)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleSelectService(service.name);
+                    }
+                  }}
+                >
                   <div className="essential-icon">
                     <Icon size={24} strokeWidth={1.7} />
                   </div>
@@ -212,9 +239,23 @@ function NearbyServices() {
           <div className="facility-grid">
             {publicFacilities.map((facility) => {
               const Icon = facility.icon;
+              const isSelected = selectedService === facility.name;
 
               return (
-                <div className="facility-item" key={facility.name}>
+                <div
+                  className={`facility-item ${isSelected ? 'is-selected' : ''}`}
+                  key={facility.name}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectService(facility.name)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleSelectService(facility.name);
+                    }
+                  }}
+                >
                   <div className="facility-icon">
                     <Icon size={23} strokeWidth={1.7} />
                   </div>
