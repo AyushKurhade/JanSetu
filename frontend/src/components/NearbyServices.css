@@ -259,3 +259,90 @@
     min-height: 130px;
   }
 }
+
+
+.location-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: #237347;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.location-error {
+  margin: 16px 0 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.location-detect-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* Location search input */
+.location-input-wrapper {
+  padding-right: 0;
+  overflow: hidden;
+}
+
+ 
+/* Search button */
+.location-search-button {
+  min-width: 110px;
+  height: 100%;
+  align-self: stretch;
+  margin-left: auto;
+  padding: 0 24px;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  background-color: #E9A23B;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.location-search-button:hover:not(:disabled) {
+  background-color: #D9912F;
+}
+
+.location-search-button:focus-visible {
+  outline: 2px solid #E9A23B;
+  outline-offset: -3px;
+}
+
+.location-search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+
+
+/* Full-width Essential Services background */
+.nearby-essential {
+  position: relative;
+  isolation: isolate;
+}
+
+.nearby-essential::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-color: #F7F1EC;
+}
+
+
