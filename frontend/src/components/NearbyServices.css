@@ -13,8 +13,8 @@
 
 /* Section headings */
 
-.nearby-heading {
-  text-align: center;
+.nearby-section-heading {
+  text-align: left;
   margin-bottom: 32px;
 }
 
@@ -26,7 +26,7 @@
   margin-bottom: 9px;
 }
 
-.nearby-heading h2 {
+.nearby-section-heading h2 {
   color: #142b49;
   font-family: 'Manrope', sans-serif;
   font-size: clamp(25px, 3vw, 34px);
@@ -35,17 +35,30 @@
   margin-bottom: 9px;
 }
 
-.nearby-heading > p:last-child {
+.nearby-section-heading > p:last-child {
   color: #657386;
   font-size: 14px;
   margin-bottom: 0;
 }
 
-/* Essential services */
+/* Essential Services */
 
 .nearby-essential {
-  background: #f8f2ed;
+  position: relative;
+  isolation: isolate;
   padding: 48px 0 44px;
+}
+
+.nearby-essential::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-color: #F7F1EC;
 }
 
 .essential-grid {
@@ -76,94 +89,14 @@
   font-weight: 600;
 }
 
-/* Public facilities */
+/* Public Facilities */
 
 .nearby-facilities {
   background: #ffffff;
   padding: 65px 0 75px;
 }
 
-/* Location panel */
-
-.nearby-location-panel {
-  background: #f5f7fa;
-  border: 1px solid #e0e6ed;
-  border-radius: 5px;
-  padding: 22px 25px;
-  margin-bottom: 35px;
-}
-
-.location-panel-copy {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 19px;
-  color: #1769aa;
-}
-
-.location-panel-copy h3 {
-  color: #142b49;
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 4px;
-}
-
-.location-panel-copy p {
-  color: #657386;
-  font-size: 12px;
-  margin: 0;
-}
-
-.location-controls {
-  display: flex;
-  gap: 12px;
-}
-
-.location-input-wrapper {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 11px;
-  min-height: 46px;
-  background: #ffffff;
-  border: 1px solid #cbd5df;
-  border-radius: 4px;
-  padding: 0 13px;
-  color: #657386;
-}
-
-.location-input-wrapper input {
-  width: 100%;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #142b49;
-  font-size: 13px;
-}
-
-.location-input-wrapper input::placeholder {
-  color: #8995a3;
-}
-
-.location-detect-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  padding: 0 19px;
-  min-height: 46px;
-  background: #1769aa;
-  border: 1px solid #1769aa;
-  border-radius: 4px;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-/* Facility grid */
+/* Facility Grid */
 
 .facility-grid {
   display: grid;
@@ -202,6 +135,162 @@
   color: #142b49;
   font-size: 13px;
   font-weight: 600;
+}
+
+/* Location Panel */
+
+.nearby-location-panel {
+  background: #f5f7fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 5px;
+  padding: 22px 25px;
+  margin-bottom: 35px;
+}
+
+.location-panel-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+  color: #1769aa;
+}
+
+.location-panel-copy h3 {
+  color: #142b49;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.location-panel-copy p {
+  color: #657386;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Location Controls */
+
+.location-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.location-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 11px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 0 0 13px;
+  background: #ffffff;
+  border: 1px solid #cbd5df;
+  border-radius: 4px;
+  color: #657386;
+  overflow: hidden;
+}
+
+.location-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #142b49;
+  font-size: 13px;
+}
+
+.location-input-wrapper input::placeholder {
+  color: #8995a3;
+}
+
+/* Saffron Search Button */
+
+.location-search-button {
+  flex-shrink: 0;
+  min-width: 110px;
+  height: 46px;
+  align-self: stretch;
+  padding: 0 24px;
+  border: none;
+  border-radius: 0 3px 3px 0;
+  background-color: #E9A23B;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.location-search-button:hover:not(:disabled) {
+  background-color: #D9912F;
+}
+
+.location-search-button:focus-visible {
+  outline: 2px solid #E9A23B;
+  outline-offset: -3px;
+}
+
+.location-search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Detect Location Button */
+
+.location-detect-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 19px;
+  min-height: 46px;
+  background: #1769aa;
+  border: 1px solid #1769aa;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.location-detect-button:hover:not(:disabled) {
+  background: #12598f;
+}
+
+.location-detect-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Location Feedback */
+
+.location-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: #237347;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.location-success strong {
+  overflow-wrap: anywhere;
+}
+
+.location-success p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+.location-error {
+  margin: 16px 0 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* Responsive */
@@ -247,6 +336,15 @@
     flex-direction: column;
   }
 
+  .location-input-wrapper {
+    width: 100%;
+  }
+
+  .location-search-button {
+    min-width: 85px;
+    padding: 0 14px;
+  }
+
   .location-detect-button {
     width: 100%;
   }
@@ -260,89 +358,68 @@
   }
 }
 
+/* Restore original borderless service items */
 
-.location-success {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  color: #237347;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.location-error {
-  margin: 16px 0 0;
-  color: #b42318;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.location-detect-button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+.essential-item {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
 }
 
 
-/* Location search input */
-.location-input-wrapper {
-  padding-right: 0;
-  overflow: hidden;
+
+/* Public Facilities - restore original appearance */
+
+.nearby-facilities .facility-grid {
+  background: #ffffff !important;
+  border-top: 1px solid #e0e6ed !important;
+  border-left: 1px solid #e0e6ed !important;
 }
 
- 
-/* Search button */
-.location-search-button {
-  min-width: 110px;
-  height: 100%;
-  align-self: stretch;
-  margin-left: auto;
-  padding: 0 24px;
-  border: none;
-  border-radius: 0 5px 5px 0;
-  background-color: #E9A23B;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
+.nearby-facilities .facility-item {
+  background: #ffffff !important;
+  border: none !important;
+  border-right: 1px solid #e0e6ed !important;
+  border-bottom: 1px solid #e0e6ed !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.nearby-facilities .facility-item:hover {
+  background: #ffffff !important;
+}
+
+
+
+/* Selected service - subtle saffron indication */
+
+.essential-item,
+.facility-item {
   cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
-.location-search-button:hover:not(:disabled) {
-  background-color: #D9912F;
+.essential-item.is-selected {
+  color: #E9A23B;
 }
 
-.location-search-button:focus-visible {
+.essential-item.is-selected svg {
+  color: #E9A23B;
+}
+
+.facility-item.is-selected {
+  background-color: #FFF8ED !important;
+}
+
+.facility-item.is-selected .facility-icon,
+.facility-item.is-selected span {
+  color: #D9912F;
+}
+
+.essential-item:focus-visible,
+.facility-item:focus-visible {
   outline: 2px solid #E9A23B;
-  outline-offset: -3px;
+  outline-offset: -2px;
 }
-
-.location-search-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-
-
-
-
-/* Full-width Essential Services background */
-.nearby-essential {
-  position: relative;
-  isolation: isolate;
-}
-
-.nearby-essential::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background-color: #F7F1EC;
-}
-
-
