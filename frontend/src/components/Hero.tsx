@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router-dom';
-import { Container, Button } from 'react-bootstrap';
+import { Container } from 'react-bootstrap';
 import './Hero.css';
 
 function Hero() {
@@ -29,21 +29,19 @@ function Hero() {
             </p>
 
             <div className="js-hero-actions">
-              <Button
-                as={Link}
+              <Link
                 to="/report"
-                className="js-hero-primary"
+                className="btn js-hero-primary"
               >
                 Report an Issue <span aria-hidden="true">→</span>
-              </Button>
+              </Link>
 
-              <Button
-                as={Link}
+              <Link
                 to="/community"
-                className="js-hero-secondary"
+                className="btn js-hero-secondary"
               >
                 Explore Local Updates
-              </Button>
+              </Link>
             </div>
 
             <p className="js-hero-note">
