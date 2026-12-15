@@ -19,6 +19,8 @@ import {
   LocateFixed,
   School,
   Toilet,
+  Search,
+  ExternalLink,
 } from 'lucide-react';
 
 import './NearbyServices.css';
@@ -45,6 +47,144 @@ const publicFacilities = [
   { name: 'Public Schools', icon: School },
 ];
 
+const serviceTags: Record<string, Array<[string, string]>> = {
+  Hospitals: [['amenity', 'hospital']],
+  'Blood Banks': [
+    ['amenity', 'blood_bank'],
+    ['healthcare', 'blood_donation'],
+  ],
+  Theatres: [['amenity', 'theatre']],
+  Colleges: [['amenity', 'college']],
+  Ambulance: [['emergency', 'ambulance_station']],
+  Gardens: [
+    ['leisure', 'garden'],
+    ['leisure', 'park'],
+  ],
+  Libraries: [['amenity', 'library']],
+  'Fire Brigade': [['amenity', 'fire_station']],
+  'Police Stations': [['amenity', 'police']],
+  'Bus Stops': [['highway', 'bus_stop']],
+  Parking: [['amenity', 'parking']],
+  'Railway Stations': [['railway', 'station']],
+  'Public Dustbins': [
+    ['amenity', 'waste_basket'],
+    ['amenity', 'waste_disposal'],
+  ],
+  'Public Toilets': [['amenity', 'toilets']],
+  'Public Schools': [['amenity', 'school']],
+};
+
+interface NearbyPlace {
+  id: number;
+  type: string;
+  name: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  distance: number;
+}
+
+interface OverpassElement {
+  id: number;
+  type: string;
+  lat?: number;
+  lon?: number;
+  center?: { lat: number; lon: number };
+  tags?: Record<string, string>;
+}
+
+const OVERPASS_SERVERS = [
+  '/api/overpass',
+  '/api/overpass-kumi',
+  '/api/overpass-nchc',
+];
+
+async function fetchOverpassData(query: string) {
+  let lastError = 'Nearby places service is temporarily unavailable.';
+
+  for (const server of OVERPASS_SERVERS) {
+    const controller = new AbortController();
+
+    const timeoutId = window.setTimeout(() => {
+      controller.abort();
+    }, 10000);
+
+    try {
+      const response = await fetch(server, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        },
+        body: new URLSearchParams({ data: query }).toString(),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server returned ${response.status}.`);
+      }
+
+      return (await response.json()) as {
+        elements?: OverpassElement[];
+      };
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') {
+        lastError = 'Request timed out.';
+      } else if (error instanceof Error) {
+        lastError = error.message;
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }
+
+  throw new Error(
+    `All nearby search servers failed. ${lastError} Please try again later.`
+  );
+}
+
+function calculateDistance(
+  latitude1: number,
+  longitude1: number,
+  latitude2: number,
+  longitude2: number
+) {
+  const earthRadius = 6371;
+  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+
+  const latitudeDifference = toRadians(latitude2 - latitude1);
+  const longitudeDifference = toRadians(longitude2 - longitude1);
+
+  const value =
+    Math.sin(latitudeDifference / 2) ** 2 +
+    Math.cos(toRadians(latitude1)) *
+      Math.cos(toRadians(latitude2)) *
+      Math.sin(longitudeDifference / 2) ** 2;
+
+  return (
+    earthRadius *
+    2 *
+    Math.atan2(Math.sqrt(value), Math.sqrt(1 - value))
+  );
+}
+
+function getPlaceAddress(tags: Record<string, string> = {}) {
+  const streetAddress = [
+    tags['addr:housenumber'],
+    tags['addr:street'],
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return [
+    streetAddress,
+    tags['addr:suburb'],
+    tags['addr:city'] || tags['addr:town'] || tags['addr:village'],
+    tags['addr:postcode'],
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
+
 function NearbyServices() {
   const [location, setLocation] = useState('');
   const [locationName, setLocationName] = useState('');
@@ -53,17 +193,28 @@ function NearbyServices() {
   const [locationError, setLocationError] = useState('');
   const [selectedService, setSelectedService] = useState('');
 
+  const [nearbyPlaces, setNearbyPlaces] = useState<NearbyPlace[]>([]);
+  const [placesLoading, setPlacesLoading] = useState(false);
+  const [placesError, setPlacesError] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
+
   const handleSelectService = (serviceName: string) => {
     setSelectedService(serviceName);
+    setNearbyPlaces([]);
+    setPlacesError('');
+    setHasSearched(false);
   };
 
+  // Detect current location
   const handleDetectLocation = () => {
     setLocationError('');
     setLocationName('');
     setLocationLoading(true);
 
     if (!navigator.geolocation) {
-      setLocationError('Your browser does not support location detection.');
+      setLocationError(
+        'Your browser does not support location detection.'
+      );
       setLocationLoading(false);
       return;
     }
@@ -74,10 +225,12 @@ function NearbyServices() {
         const longitude = position.coords.longitude;
 
         setLocation(`${latitude}, ${longitude}`);
+        setNearbyPlaces([]);
+        setHasSearched(false);
 
         try {
           const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`
+            `/api/nominatim/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`
           );
 
           if (!response.ok) {
@@ -97,10 +250,15 @@ function NearbyServices() {
             address.state,
           ]
             .filter(Boolean)
-            .filter((item, index, array) => array.indexOf(item) === index)
+            .filter(
+              (item: string, index: number, array: string[]) =>
+                array.indexOf(item) === index
+            )
             .join(', ');
 
-          setLocationName(readableLocation || data.display_name || 'Location detected');
+          setLocationName(
+            readableLocation || data.display_name || 'Location detected'
+          );
         } catch {
           setLocationName('GPS location detected');
           setLocationError(
@@ -116,11 +274,17 @@ function NearbyServices() {
             'Location permission denied. Please allow location access in your browser.'
           );
         } else if (error.code === error.POSITION_UNAVAILABLE) {
-          setLocationError('Your current location is unavailable. Please try again.');
+          setLocationError(
+            'Your current location is unavailable. Please try again.'
+          );
         } else if (error.code === error.TIMEOUT) {
-          setLocationError('Location request timed out. Please try again.');
+          setLocationError(
+            'Location request timed out. Please try again.'
+          );
         } else {
-          setLocationError('Something went wrong while detecting your location.');
+          setLocationError(
+            'Something went wrong while detecting your location.'
+          );
         }
 
         setLocationLoading(false);
@@ -133,6 +297,7 @@ function NearbyServices() {
     );
   };
 
+  // Search location manually
   const handleManualLocationSearch = async (
     event: FormEvent<HTMLFormElement>
   ) => {
@@ -151,7 +316,7 @@ function NearbyServices() {
 
     try {
       const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(searchQuery)}`
+        `/api/nominatim/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(searchQuery)}`
       );
 
       if (!response.ok) {
@@ -165,6 +330,8 @@ function NearbyServices() {
           'No matching location found. Please check your spelling and try again.'
         );
         setLocation('');
+        setNearbyPlaces([]);
+        setHasSearched(false);
         return;
       }
 
@@ -173,6 +340,8 @@ function NearbyServices() {
       setLocation(`${result.lat}, ${result.lon}`);
       setLocationName(result.display_name || searchQuery);
       setLocationQuery('');
+      setNearbyPlaces([]);
+      setHasSearched(false);
     } catch {
       setLocationError(
         'Unable to search this location. Please check your internet connection and try again.'
@@ -182,10 +351,119 @@ function NearbyServices() {
     }
   };
 
+  // Find nearby places
+  const handleFindNearby = async () => {
+    if (!selectedService) {
+      setPlacesError('Please select a service category first.');
+      return;
+    }
+
+    if (!location) {
+      setPlacesError(
+        'Please set your location using search or GPS first.'
+      );
+      return;
+    }
+
+    const [latitude, longitude] = location.split(',').map(Number);
+
+    if (
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude)
+    ) {
+      setPlacesError(
+        'The selected location is invalid. Please set it again.'
+      );
+      return;
+    }
+
+    const tags = serviceTags[selectedService];
+
+    if (!tags) {
+      setPlacesError(
+        'Nearby search is not available for this category yet.'
+      );
+      return;
+    }
+
+    setPlacesLoading(true);
+    setPlacesError('');
+    setNearbyPlaces([]);
+    setHasSearched(true);
+
+    const selectors = tags
+      .map(
+        ([key, value]) =>
+          `nwr(around:5000,${latitude},${longitude})["${key}"="${value}"];`
+      )
+      .join('\n');
+
+    const overpassQuery = `
+      [out:json][timeout:20];
+      (
+        ${selectors}
+      );
+      out center tags;
+    `;
+
+    try {
+      const data = await fetchOverpassData(overpassQuery);
+      const elements = data.elements || [];
+
+      const places = elements
+        .map((element) => {
+          const placeLatitude = element.lat ?? element.center?.lat;
+          const placeLongitude = element.lon ?? element.center?.lon;
+
+          if (
+            placeLatitude === undefined ||
+            placeLongitude === undefined
+          ) {
+            return null;
+          }
+
+          const tagsForPlace = element.tags || {};
+
+          return {
+            id: element.id,
+            type: element.type,
+            name:
+              tagsForPlace.name ||
+              tagsForPlace['name:en'] ||
+              selectedService,
+            address: getPlaceAddress(tagsForPlace),
+            latitude: placeLatitude,
+            longitude: placeLongitude,
+            distance: calculateDistance(
+              latitude,
+              longitude,
+              placeLatitude,
+              placeLongitude
+            ),
+          };
+        })
+        .filter(
+          (place): place is NearbyPlace => place !== null
+        )
+        .sort(
+          (first, second) => first.distance - second.distance
+        );
+
+      setNearbyPlaces(places);
+    } catch (error) {
+      setPlacesError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to fetch nearby places. Please try again.'
+      );
+    } finally {
+      setPlacesLoading(false);
+    }
+  };
+
   return (
     <section className="nearby-services" id="nearby-services">
       <div className="nearby-container">
-
         {/* Essential Services */}
         <div className="nearby-essential">
           <div className="nearby-section-heading">
@@ -336,6 +614,95 @@ function NearbyServices() {
           )}
         </div>
 
+        {/* Nearby Search Action */}
+        <div className="nearby-search-action">
+          <button
+            type="button"
+            className="find-nearby-button"
+            onClick={handleFindNearby}
+            disabled={placesLoading}
+          >
+            <Search size={17} />
+            {placesLoading ? 'Searching nearby...' : 'Find nearby'}
+          </button>
+
+          {selectedService && (
+            <p>
+              Searching for <strong>{selectedService}</strong> within 5 km of your selected location.
+            </p>
+          )}
+        </div>
+
+        {/* Nearby Search Results */}
+        {(placesLoading || placesError || hasSearched) && (
+          <div className="nearby-results" aria-live="polite">
+            <div className="nearby-results-heading">
+              <h3>{selectedService || 'Nearby places'}</h3>
+
+              {!placesLoading && nearbyPlaces.length > 0 && (
+                <span>{nearbyPlaces.length} places found</span>
+              )}
+            </div>
+
+            {placesLoading && (
+              <p className="nearby-results-message">
+                Searching OpenStreetMap for nearby places...
+              </p>
+            )}
+
+            {placesError && (
+              <p className="nearby-results-error" role="alert">
+                {placesError}
+              </p>
+            )}
+
+            {!placesLoading &&
+              !placesError &&
+              hasSearched &&
+              nearbyPlaces.length === 0 && (
+                <p className="nearby-results-message">
+                  No mapped places found within 5 km. Try another location or category.
+                </p>
+              )}
+
+            {!placesLoading && nearbyPlaces.length > 0 && (
+              <div className="nearby-results-list">
+                {nearbyPlaces.map((place) => (
+                  <article
+                    className="nearby-result-item"
+                    key={`${place.type}-${place.id}`}
+                  >
+                    <div className="nearby-result-details">
+                      <h4>{place.name}</h4>
+                      <p>
+                        {place.address ||
+                          'Address not available in OpenStreetMap'}
+                      </p>
+                      <span>
+                        {place.distance < 1
+                          ? `${Math.round(place.distance * 1000)} m away`
+                          : `${place.distance.toFixed(1)} km away`}
+                      </span>
+                    </div>
+
+                    <a
+                      href={`https://www.openstreetmap.org/${place.type}/${place.id}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${place.name} on OpenStreetMap`}
+                    >
+                      View map <ExternalLink size={14} />
+                    </a>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <p className="nearby-data-note">
+              Results are based on OpenStreetMap data. Some places may be missing or have incomplete details.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
